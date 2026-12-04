@@ -72,3 +72,10 @@ jobs:
                   json.load(stream)
               print(f"Valid JSON: {path}")
           PY
+
+      - name: Verify generated artifacts are up to date
+        run: |
+          git diff --exit-code -- \
+            .claude-plugin/marketplace.json \
+            .agents/plugins/marketplace.json \
+            .github/plugin/marketplace.json
