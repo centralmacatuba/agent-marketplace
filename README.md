@@ -1,4 +1,4 @@
-# Central Macatuba Agent Marketplace
+# Central Macatuba - Agent Marketplace
 
 Catálogo oficial de pacotes, plugins, skills e ferramentas para agentes de IA mantidos ou aprovados para uso nos projetos da Central Macatuba.
 
