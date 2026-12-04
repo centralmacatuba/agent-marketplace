@@ -34,9 +34,10 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Install pinned APM CLI
-        run: |
-          python3 -m pip install --user --disable-pip-version-check "apm-cli==0.39.4"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad
+        with:
+          setup-only: "true"
+          apm-version: "0.39.4"
 
       - name: Check APM version
         run: apm --version
