@@ -14,19 +14,23 @@ Instale o [Agent Package Manager (APM)](https://microsoft.github.io/apm/) e regi
 apm marketplace add centralmacatuba/agent-marketplace --name centralmacatuba
 ```
 
-Quando houver pacotes publicados, instale um deles:
+Instale um pacote:
 
 ```bash
-apm install <nome-do-pacote>@centralmacatuba
+apm install centralmacatuba-mcp@centralmacatuba
+apm install centralmacatuba-api-lsp@centralmacatuba
 ```
 
-**Ainda não há pacotes publicados.** O catálogo está sendo preparado; não existem nomes de pacotes disponíveis para instalação neste momento.
+## Pacotes
 
-Para consumir uma versão imutável do catálogo, registre uma tag de release:
+| Pacote | Conteúdo | Requisitos importantes |
+|---|---|---|
+| `centralmacatuba-mcp` | MCP TypeScript local via STDIO e MCP PHP remoto via Streamable HTTP | A versão `@centralmacatuba/mcp@0.1.0` precisa estar publicada no npm para iniciar a conexão local. O endpoint PHP remoto já está configurado. |
+| `centralmacatuba-api-lsp` | LSP para arquivos `.http`, `.rest`, TypeScript e JavaScript | A versão `@centralmacatuba/api-lsp@0.1.0` precisa estar publicada no npm; Node.js 22 ou superior. A SDK pública `@centralmacatuba/api` é necessária para o contrato padrão e inteligência da SDK. |
 
-```bash
-apm marketplace add centralmacatuba/agent-marketplace#v1.0.0 --name centralmacatuba
-```
+As entradas atuais estão fixadas em commits específicos dos repositórios de origem. Serão migradas para tags SemVer imutáveis quando as integrações forem aprovadas e os releases correspondentes estiverem disponíveis.
+
+O APM configura as conexões MCP e LSP. Para LSP, o APM escreve a configuração do cliente, mas não instala o binário; os pacotes são iniciados por `npx` quando publicados. Os dois servidores MCP têm ferramentas sobrepostas e devem ser tratados como implementações alternativas para uma operação, não como fontes para duplicar chamadas.
 
 ## Formatos publicados
 
