@@ -1,0 +1,11 @@
+{
+  "name": "centralmacatuba-agent-marketplace",
+  "owner": {
+    "name": "centralmacatuba"
+  },
+  "metadata": {
+    "description": "Curated agent plugins, skills, instructions and developer tools from Central Macatuba.",
+    "version": "0.1.0"
+  },
+  "plugins": []
+}

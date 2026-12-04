@@ -1,0 +1,7 @@
+{
+  "name": "centralmacatuba-agent-marketplace",
+  "interface": {
+    "displayName": "centralmacatuba-agent-marketplace"
+  },
+  "plugins": []
+}
