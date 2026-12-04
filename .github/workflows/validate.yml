@@ -1,0 +1,68 @@
+name: Validate Marketplace
+
+on:
+  pull_request:
+    branches:
+      - principal
+    paths:
+      - "apm.yml"
+      - ".claude-plugin/**"
+      - ".agents/plugins/**"
+      - ".github/plugin/**"
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate APM marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install pinned APM CLI
+        run: |
+          python3 -m pip install --user --disable-pip-version-check "apm-cli==0.39.4"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Check APM version
+        run: apm --version
+
+      - name: Validate marketplace references
+        run: apm marketplace check
+
+      - name: Generate marketplace artifacts
+        run: apm pack
+
+      - name: Validate generated JSON
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          paths = [
+              Path(".claude-plugin/marketplace.json"),
+              Path(".agents/plugins/marketplace.json"),
+              Path(".github/plugin/marketplace.json"),
+          ]
+
+          for path in paths:
+              if not path.is_file():
+                  raise SystemExit(f"Missing generated marketplace artifact: {path}")
+              with path.open(encoding="utf-8") as stream:
+                  json.load(stream)
+              print(f"Valid JSON: {path}")
+          PY
