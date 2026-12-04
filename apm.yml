@@ -1,0 +1,28 @@
+name: centralmacatuba-agent-marketplace
+version: 0.1.0
+description: Curated agent plugins, skills, instructions and developer tools from Central Macatuba.
+
+marketplace:
+  owner:
+    name: centralmacatuba
+    url: https://github.com/centralmacatuba
+
+  outputs:
+    claude: {}
+    codex: {}
+    copilot: {}
+
+  claude:
+    output: .claude-plugin/marketplace.json
+
+  codex:
+    output: .agents/plugins/marketplace.json
+
+  copilot:
+    output: .github/plugin/marketplace.json
+
+  build:
+    tagPattern: "v{version}"
+
+  # Add only reviewed, real, versioned packages.
+  packages: []
