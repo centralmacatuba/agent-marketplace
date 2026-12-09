@@ -7,5 +7,26 @@
     "description": "Curated agent plugins, skills, instructions and developer tools from Central Macatuba.",
     "version": "0.1.0"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "centralmacatuba-mcp",
+      "description": "Connect agents to Central Macatuba public services through the local TypeScript MCP and production PHP Streamable HTTP server.",
+      "version": "0.1.0",
+      "source": {
+        "source": "github",
+        "repo": "centralmacatuba/mcp",
+        "sha": "48bb09e3fa1f416933254eaf33c2d57e7dd1802f"
+      }
+    },
+    {
+      "name": "centralmacatuba-api-lsp",
+      "description": "Static OpenAPI and public SDK language intelligence for HTTP request files and TypeScript or JavaScript workspaces.",
+      "version": "0.1.0",
+      "source": {
+        "source": "github",
+        "repo": "centralmacatuba/api-lsp",
+        "sha": "85e0aca69f3b69a5772f9c452359c37e983c9d69"
+      }
+    }
+  ]
 }

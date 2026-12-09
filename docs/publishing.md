@@ -30,4 +30,4 @@ A primeira release pública só deve ser criada depois que:
 - a revisão de segurança e documentação estiver concluída;
 - a versão do catálogo e a tag estiverem alinhadas.
 
-O catálogo pode ter uma release estrutural vazia se isso for intencional e estiver claramente documentado. Não anuncie pacotes instaláveis enquanto `marketplace.packages` estiver vazio.
+Não anuncie pacotes como disponíveis até que suas referências tenham sido verificadas e os respectivos formatos gerados tenham sido validados.

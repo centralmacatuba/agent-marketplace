@@ -15,9 +15,11 @@ apm marketplace add centralmacatuba/agent-marketplace --name centralmacatuba
 apm marketplace browse centralmacatuba
 ```
 
-O catálogo está inicialmente vazio. Nenhum pacote pode ser instalado até que uma entrada real seja revisada, aprovada e publicada em uma atualização do catálogo.
+O catálogo publica atualmente dois pacotes:
+- `centralmacatuba-mcp`: integração de agentes com os serviços públicos da Central Macatuba por meio do MCP.
+- `centralmacatuba-api-lsp`: inteligência de linguagem baseada no OpenAPI e no SDK público para arquivos HTTP e projetos TypeScript/JavaScript.
 
-Quando houver pacotes disponíveis, instale-os pelo nome publicado:
+Para instalar um pacote:
 
 ```bash
 apm install <package-name>@centralmacatuba

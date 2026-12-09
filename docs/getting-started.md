@@ -15,9 +15,9 @@ apm marketplace add centralmacatuba/agent-marketplace --name centralmacatuba
 apm marketplace browse centralmacatuba
 ```
 
-O catálogo está inicialmente vazio. O registro permite consultar o Marketplace, mas ainda não há pacotes para instalar. Pacotes serão adicionados em atualizações separadas, após revisão de origem, licença, permissões, documentação e compatibilidade.
+O catálogo publica atualmente `centralmacatuba-mcp` e `centralmacatuba-api-lsp`. Consulte a listagem para ver os pacotes disponíveis e suas informações.
 
-Quando um pacote for publicado, instale-o pelo nome exibido em `apm marketplace browse`:
+Para instalar um pacote:
 
 ```bash
 apm install <package-name>@centralmacatuba
