@@ -5,7 +5,7 @@ description: Curated agent plugins, skills, instructions and developer tools fro
 marketplace:
   owner:
     name: centralmacatuba
-    url: https://github.com/centralmacatuba
+    url: https://centralmacatuba.qzz.io
 
   outputs:
     claude: {}
@@ -34,6 +34,7 @@ marketplace:
         - mcp
         - model-context-protocol
         - centralmacatuba
+        - macatuba
         - api
     - name: centralmacatuba-api-lsp
       source: centralmacatuba/api-lsp
@@ -46,3 +47,4 @@ marketplace:
         - openapi
         - typescript
         - centralmacatuba
+        - macatuba
