@@ -1,17 +1,10 @@
 name: Check Marketplace Sources
 
 on:
-  pull_request:
-    branches:
-      - principal
-    paths:
-      - "apm.yml"
-      - "scripts/check_source_pins.py"
-      - "scripts/check_npm_availability.py"
-      - ".github/workflows/check-source-pins.yml"
   push:
     branches:
       - principal
+      - "feat/**"
     paths:
       - "apm.yml"
       - "scripts/check_source_pins.py"
