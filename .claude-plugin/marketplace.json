@@ -2,7 +2,7 @@
   "name": "centralmacatuba-agent-marketplace",
   "owner": {
     "name": "centralmacatuba",
-    "url": "https://github.com/centralmacatuba"
+    "url": "https://centralmacatuba.qzz.io"
   },
   "plugins": [
     {
@@ -13,6 +13,7 @@
         "mcp",
         "model-context-protocol",
         "centralmacatuba",
+        "macatuba",
         "api"
       ],
       "category": "developer-tools",
@@ -33,7 +34,8 @@
         "language-server",
         "openapi",
         "typescript",
-        "centralmacatuba"
+        "centralmacatuba",
+        "macatuba"
       ],
       "category": "developer-tools",
       "source": {
