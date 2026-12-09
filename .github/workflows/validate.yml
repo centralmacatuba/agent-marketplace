@@ -6,6 +6,9 @@ on:
       - principal
     paths:
       - "apm.yml"
+      - "marketplace.schema.json"
+      - "scripts/validate_marketplace.py"
+      - "tests/**"
       - ".claude-plugin/**"
       - ".agents/plugins/**"
       - ".github/plugin/**"
@@ -15,6 +18,9 @@ on:
       - principal
     paths:
       - "apm.yml"
+      - "marketplace.schema.json"
+      - "scripts/validate_marketplace.py"
+      - "tests/**"
       - ".claude-plugin/**"
       - ".agents/plugins/**"
       - ".github/plugin/**"
@@ -47,35 +53,20 @@ jobs:
       - name: Check APM version
         run: apm --version
 
+      - name: Install validation dependencies
+        run: python3 -m pip install --disable-pip-version-check --no-input jsonschema==4.23.0 PyYAML==6.0.2
+
       - name: Validate marketplace references
         run: apm marketplace check
+
+      - name: Require committed outputs and remove stale copies
+        run: python3 scripts/validate_marketplace.py --prepare
 
       - name: Generate marketplace artifacts
         run: apm pack
 
-      - name: Validate generated JSON
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
+      - name: Validate generated schemas, package lists, and synchronization
+        run: python3 scripts/validate_marketplace.py --validate
 
-          paths = [
-              Path(".claude-plugin/marketplace.json"),
-              Path(".agents/plugins/marketplace.json"),
-              Path(".github/plugin/marketplace.json"),
-          ]
-
-          for path in paths:
-              if not path.is_file():
-                  raise SystemExit(f"Missing generated marketplace artifact: {path}")
-              with path.open(encoding="utf-8") as stream:
-                  json.load(stream)
-              print(f"Valid JSON: {path}")
-          PY
-
-      - name: Verify generated artifacts are up to date
-        run: |
-          git diff --exit-code -- \
-            .claude-plugin/marketplace.json \
-            .agents/plugins/marketplace.json \
-            .github/plugin/marketplace.json
+      - name: Run schema regression tests
+        run: python3 -m unittest discover --start-directory tests --verbose

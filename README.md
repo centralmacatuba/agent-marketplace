@@ -1,6 +1,6 @@
 # Central Macatuba - Agent Marketplace
 
-Catálogo oficial de pacotes, plugins, skills e ferramentas para agentes de IA mantidos ou aprovados para uso nos projetos da Central Macatuba.
+Catálogo Git de pacotes, plugins, skills e ferramentas para agentes de IA mantidos ou aprovados para uso nos projetos da Central Macatuba.
 
 Este repositório é um **catálogo Git**, não um Registry HTTP e não um monorepo de plugins. Cada pacote permanece em seu próprio repositório; o catálogo registra suas fontes, versões e metadados.
 
@@ -12,25 +12,16 @@ Instale o [Agent Package Manager (APM)](https://microsoft.github.io/apm/) e regi
 
 ```bash
 apm marketplace add centralmacatuba/agent-marketplace --name centralmacatuba
+apm marketplace browse centralmacatuba
 ```
 
-Instale um pacote:
+O catálogo está inicialmente vazio. Nenhum pacote pode ser instalado até que uma entrada real seja revisada, aprovada e publicada em uma atualização do catálogo.
+
+Quando houver pacotes disponíveis, instale-os pelo nome publicado:
 
 ```bash
-apm install centralmacatuba-mcp@centralmacatuba
-apm install centralmacatuba-api-lsp@centralmacatuba
+apm install <package-name>@centralmacatuba
 ```
-
-## Pacotes
-
-| Pacote | Conteúdo | Requisitos importantes |
-|---|---|---|
-| `centralmacatuba-mcp` | MCP TypeScript local via STDIO e MCP PHP remoto via Streamable HTTP | A versão `@centralmacatuba/mcp@0.1.0` precisa estar publicada no npm para iniciar a conexão local. O endpoint PHP remoto já está configurado. |
-| `centralmacatuba-api-lsp` | LSP para arquivos `.http`, `.rest`, TypeScript e JavaScript | A versão `@centralmacatuba/api-lsp@0.1.0` precisa estar publicada no npm; Node.js 22 ou superior. A SDK pública `@centralmacatuba/api` é necessária para o contrato padrão e inteligência da SDK. |
-
-As entradas atuais estão fixadas em commits específicos dos repositórios de origem. Serão migradas para tags SemVer imutáveis quando as integrações forem aprovadas e os releases correspondentes estiverem disponíveis.
-
-O APM configura as conexões MCP e LSP. Para LSP, o APM escreve a configuração do cliente, mas não instala o binário; os pacotes são iniciados por `npx` quando publicados. Os dois servidores MCP têm ferramentas sobrepostas e devem ser tratados como implementações alternativas para uma operação, não como fontes para duplicar chamadas.
 
 ## Formatos publicados
 
@@ -42,15 +33,16 @@ O manifesto habilita saídas para:
 | Codex | `.agents/plugins/marketplace.json` | Codex |
 | GitHub Copilot CLI | `.github/plugin/marketplace.json` | GitHub Copilot CLI |
 
-Os arquivos são gerados a partir de `apm.yml`. Não os edite manualmente.
+Os arquivos são gerados a partir de `apm.yml`. Não os edite manualmente. O schema público `marketplace.schema.json` descreve os formatos JSON gerados; ele não substitui a validação do manifesto pelo APM.
 
 ## Desenvolvimento
 
 Requisitos:
-- APM CLI (versão usada na validação contínua fixada no workflow).
+- APM CLI 0.39.4 (versão fixada na CI).
+- Python 3.10 ou superior.
 - Git.
 
-Validar o catálogo:
+Validar o catálogo e suas referências:
 
 ```bash
 apm marketplace check
@@ -62,7 +54,15 @@ Gerar os arquivos de Marketplace:
 apm pack
 ```
 
-Depois, revise e versione os artefatos gerados junto com `apm.yml`.
+Validar os artefatos gerados e executar os testes do schema:
+
+```bash
+python -m pip install jsonschema==4.23.0 PyYAML==6.0.2
+python scripts/validate_marketplace.py --validate
+python -m unittest discover --start-directory tests --verbose
+```
+
+Antes de executar `apm pack` na CI, o validador remove os artefatos rastreados para garantir que o APM realmente os recrie. Depois, confere os caminhos configurados em `apm.yml`, o schema, a lista de pacotes e a sincronização com o commit.
 
 ## Documentação
 
