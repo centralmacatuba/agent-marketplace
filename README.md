@@ -16,8 +16,8 @@ apm marketplace browse centralmacatuba
 ```
 
 O catálogo publica atualmente dois pacotes:
-- `centralmacatuba-mcp`: integração de agentes com os serviços públicos da Central Macatuba por meio do MCP.
-- `centralmacatuba-api-lsp`: inteligência de linguagem baseada no OpenAPI e no SDK público para arquivos HTTP e projetos TypeScript/JavaScript.
+- **centralmacatuba-mcp**: integração de agentes com os serviços públicos da Central Macatuba por meio do MCP.
+- **centralmacatuba-api-lsp**: inteligência de linguagem baseada no OpenAPI e no SDK público para arquivos HTTP e projetos TypeScript/JavaScript.
 
 Para instalar um pacote:
 
@@ -25,17 +25,19 @@ Para instalar um pacote:
 apm install <package-name>@centralmacatuba
 ```
 
+**Requisitos de execução:** instalar o pacote APM adiciona os arquivos e configurações do skill, mas não publica os binários npm usados pelos servidores locais. O MCP local requer as versões **@centralmacatuba/api@0.1.0** e **@centralmacatuba/mcp@0.1.0**; o LSP requer **@centralmacatuba/api-lsp@0.1.1**. Verifique a disponibilidade dessas versões no npm antes de selecionar as conexões locais. O skill MCP também documenta a alternativa remota PHP por Streamable HTTP.
+
 ## Formatos publicados
 
 O manifesto habilita saídas para:
 
 | Formato | Arquivo gerado | Consumidor |
 |---|---|---|
-| Claude | `.claude-plugin/marketplace.json` | Claude Code e clientes compatíveis |
-| Codex | `.agents/plugins/marketplace.json` | Codex |
-| GitHub Copilot CLI | `.github/plugin/marketplace.json` | GitHub Copilot CLI |
+| Claude | .claude-plugin/marketplace.json | Claude Code e clientes compatíveis |
+| Codex | .agents/plugins/marketplace.json | Codex |
+| GitHub Copilot CLI | .github/plugin/marketplace.json | GitHub Copilot CLI |
 
-Os arquivos são gerados a partir de `apm.yml`. Não os edite manualmente. O schema público `marketplace.schema.json` descreve os formatos JSON gerados; ele não substitui a validação do manifesto pelo APM.
+Os arquivos são gerados a partir de apm.yml. Não os edite manualmente. O schema público marketplace.schema.json descreve os formatos JSON gerados; ele não substitui a validação do manifesto pelo APM.
 
 ## Desenvolvimento
 
@@ -64,7 +66,14 @@ python scripts/validate_marketplace.py --validate
 python -m unittest discover --start-directory tests --verbose
 ```
 
-Antes de executar `apm pack` na CI, o validador remove os artefatos rastreados para garantir que o APM realmente os recrie. Depois, confere os caminhos configurados em `apm.yml`, o schema, a lista de pacotes e a sincronização com o commit.
+Verificar se os pins continuam atuais e se os binários npm necessários já foram publicados:
+
+```bash
+python scripts/check_source_pins.py
+python scripts/check_npm_availability.py
+```
+
+A verificação de pins também é executada semanalmente e pode ser acionada manualmente em Actions. Ela compara cada SHA fixado com a branch de desenvolvimento configurada; não move refs automaticamente nem altera os repositórios de origem.
 
 ## Documentação
 
@@ -76,4 +85,4 @@ Antes de executar `apm pack` na CI, o validador remove os artefatos rastreados p
 
 ## Licença
 
-Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
+Distribuído sob a licença MIT. Consulte LICENSE.

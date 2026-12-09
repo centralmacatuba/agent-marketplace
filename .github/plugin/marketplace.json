@@ -15,7 +15,7 @@
       "source": {
         "source": "github",
         "repo": "centralmacatuba/mcp",
-        "sha": "48bb09e3fa1f416933254eaf33c2d57e7dd1802f"
+        "sha": "84f2d6ae686d1fbbebc7e917454ccc911cc9f2d8"
       }
     },
     {
@@ -25,7 +25,7 @@
       "source": {
         "source": "github",
         "repo": "centralmacatuba/api-lsp",
-        "sha": "85e0aca69f3b69a5772f9c452359c37e983c9d69"
+        "sha": "5f9e2d57ac3a8794e700f341713987d2f43dcc38"
       }
     }
   ]

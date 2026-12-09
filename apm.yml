@@ -27,7 +27,7 @@ marketplace:
   packages:
     - name: centralmacatuba-mcp
       source: centralmacatuba/mcp
-      ref: 48bb09e3fa1f416933254eaf33c2d57e7dd1802f
+      ref: 84f2d6ae686d1fbbebc7e917454ccc911cc9f2d8
       description: Connect agents to Central Macatuba public services through the local TypeScript MCP and production PHP Streamable HTTP server.
       category: developer-tools
       tags:
@@ -38,7 +38,7 @@ marketplace:
         - api
     - name: centralmacatuba-api-lsp
       source: centralmacatuba/api-lsp
-      ref: 85e0aca69f3b69a5772f9c452359c37e983c9d69
+      ref: 5f9e2d57ac3a8794e700f341713987d2f43dcc38
       description: Static OpenAPI and public SDK language intelligence for HTTP request files and TypeScript or JavaScript workspaces.
       category: developer-tools
       tags:
