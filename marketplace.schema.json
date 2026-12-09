@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/centralmacatuba/agent-marketplace/refs/heads/principal/marketplace.schema.json",
+  "title": "Central Macatuba Agent Marketplace",
+  "description": "Validates the generated marketplace.json artifacts published by Central Macatuba for Claude Code, Codex, and GitHub Copilot CLI. This schema describes generated output, not the source apm.yml manifest.",
+  "oneOf": [
+    { "$ref": "#/$defs/claudeMarketplace" },
+    { "$ref": "#/$defs/codexMarketplace" },
+    { "$ref": "#/$defs/copilotMarketplace" }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/nonEmptyString" },
+      "uniqueItems": true
+    },
+    "githubSource": {
+      "type": "object",
+      "required": ["source", "repo"],
+      "properties": {
+        "source": { "const": "github" },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "ref": { "$ref": "#/$defs/nonEmptyString" },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{40}$"
+        },
+        "tag_pattern": { "$ref": "#/$defs/nonEmptyString" },
+        "path": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "additionalProperties": true
+    },
+    "urlSource": {
+      "type": "object",
+      "required": ["source", "url"],
+      "properties": {
+        "source": { "const": "url" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "ref": { "$ref": "#/$defs/nonEmptyString" },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{40}$"
+        },
+        "tag_pattern": { "$ref": "#/$defs/nonEmptyString" },
+        "path": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "additionalProperties": true
+    },
+    "claudeSource": {
+      "oneOf": [
+        { "$ref": "#/$defs/githubSource" },
+        { "$ref": "#/$defs/urlSource" }
+      ]
+    },
+    "codexSource": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": { "enum": ["url", "github", "local"] },
+        "url": { "type": "string", "format": "uri" },
+        "path": { "$ref": "#/$defs/nonEmptyString" },
+        "ref": { "$ref": "#/$defs/nonEmptyString" },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{40}$"
+        },
+        "tag_pattern": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "url" } }, "required": ["source"] },
+          "then": { "required": ["url"] }
+        },
+        {
+          "if": { "properties": { "source": { "const": "github" } }, "required": ["source"] },
+          "then": { "required": ["url"] }
+        },
+        {
+          "if": { "properties": { "source": { "const": "local" } }, "required": ["source"] },
+          "then": { "required": ["path"] }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "claudePlugin": {
+      "type": "object",
+      "required": ["name", "source"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "$ref": "#/$defs/nonEmptyString" },
+        "version": { "$ref": "#/$defs/semver" },
+        "author": {
+          "oneOf": [
+            { "$ref": "#/$defs/nonEmptyString" },
+            {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "$ref": "#/$defs/nonEmptyString" },
+                "email": { "type": "string", "format": "email" },
+                "url": { "type": "string", "format": "uri" }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "homepage": { "type": "string", "format": "uri" },
+        "repository": { "type": "string" },
+        "license": { "$ref": "#/$defs/nonEmptyString" },
+        "category": { "$ref": "#/$defs/nonEmptyString" },
+        "tags": { "$ref": "#/$defs/tags" },
+        "source": { "$ref": "#/$defs/claudeSource" }
+      },
+      "additionalProperties": true
+    },
+    "claudeMarketplace": {
+      "type": "object",
+      "required": ["name", "owner", "plugins"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "owner": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/$defs/nonEmptyString" },
+            "email": { "type": "string", "format": "email" },
+            "url": { "type": "string", "format": "uri" }
+          },
+          "additionalProperties": true
+        },
+        "metadata": { "type": "object" },
+        "plugins": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/claudePlugin" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "codexPlugin": {
+      "type": "object",
+      "required": ["name", "source", "policy"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "source": { "$ref": "#/$defs/codexSource" },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "installation": { "enum": ["AVAILABLE", "NOT_AVAILABLE"] },
+            "authentication": { "enum": ["ON_INSTALL", "ON_USE", "NONE"] }
+          },
+          "additionalProperties": true
+        },
+        "category": { "$ref": "#/$defs/nonEmptyString" },
+        "interface": { "type": "object" },
+        "skills": { "type": "array" },
+        "mcpServers": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "codexMarketplace": {
+      "type": "object",
+      "required": ["name", "interface", "plugins"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "interface": {
+          "type": "object",
+          "required": ["displayName"],
+          "properties": {
+            "displayName": { "$ref": "#/$defs/nonEmptyString" },
+            "description": { "type": "string" },
+            "icon": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "plugins": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/codexPlugin" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "copilotPlugin": {
+      "type": "object",
+      "required": ["name", "source"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "description": { "$ref": "#/$defs/nonEmptyString" },
+        "version": { "$ref": "#/$defs/semver" },
+        "source": { "$ref": "#/$defs/claudeSource" },
+        "skills": { "type": "array" },
+        "agents": { "type": "array" },
+        "commands": { "type": "array" },
+        "hooks": { "type": "object" },
+        "mcpServers": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "copilotMarketplace": {
+      "type": "object",
+      "required": ["name", "owner", "metadata", "plugins"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "owner": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/$defs/nonEmptyString" },
+            "url": { "type": "string", "format": "uri" }
+          },
+          "additionalProperties": true
+        },
+        "metadata": {
+          "type": "object",
+          "required": ["description", "version"],
+          "properties": {
+            "description": { "$ref": "#/$defs/nonEmptyString" },
+            "version": { "$ref": "#/$defs/semver" }
+          },
+          "additionalProperties": true
+        },
+        "plugins": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/copilotPlugin" }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
