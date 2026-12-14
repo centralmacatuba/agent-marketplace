@@ -1,0 +1,50 @@
+{
+  "name": "centralmacatuba-agent-marketplace",
+  "owner": {
+    "name": "centralmacatuba",
+    "url": "https://centralmacatuba.qzz.io"
+  },
+  "plugins": [
+    {
+      "name": "centralmacatuba-mcp",
+      "description": "Connect agents to Central Macatuba public services through the local TypeScript MCP and production PHP Streamable HTTP server.",
+      "version": "0.1.0",
+      "tags": [
+        "mcp",
+        "model-context-protocol",
+        "centralmacatuba",
+        "macatuba",
+        "api"
+      ],
+      "category": "developer-tools",
+      "source": {
+        "source": "github",
+        "repo": "centralmacatuba/mcp",
+        "ref": "658ed5b0eaba2b10a0da6339cb43f5b67269a6dc",
+        "sha": "658ed5b0eaba2b10a0da6339cb43f5b67269a6dc",
+        "tag_pattern": "v{version}"
+      }
+    },
+    {
+      "name": "centralmacatuba-api-lsp",
+      "description": "Static OpenAPI and public SDK language intelligence for HTTP request files and TypeScript or JavaScript workspaces.",
+      "version": "0.1.1",
+      "tags": [
+        "lsp",
+        "language-server",
+        "openapi",
+        "typescript",
+        "centralmacatuba",
+        "macatuba"
+      ],
+      "category": "developer-tools",
+      "source": {
+        "source": "github",
+        "repo": "centralmacatuba/api-lsp",
+        "ref": "001674d462262eb7a8e3ed4e345dc23b02a09111",
+        "sha": "001674d462262eb7a8e3ed4e345dc23b02a09111",
+        "tag_pattern": "v{version}"
+      }
+    }
+  ]
+}

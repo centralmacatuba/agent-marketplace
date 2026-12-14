@@ -1,0 +1,72 @@
+name: Validate Marketplace
+
+on:
+  pull_request:
+    branches:
+      - principal
+    paths:
+      - "apm.yml"
+      - "marketplace.schema.json"
+      - "scripts/validate_marketplace.py"
+      - "tests/**"
+      - ".claude-plugin/**"
+      - ".agents/plugins/**"
+      - ".github/plugin/**"
+      - ".github/workflows/validate.yml"
+  push:
+    branches:
+      - principal
+    paths:
+      - "apm.yml"
+      - "marketplace.schema.json"
+      - "scripts/validate_marketplace.py"
+      - "tests/**"
+      - ".claude-plugin/**"
+      - ".agents/plugins/**"
+      - ".github/plugin/**"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate APM marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install pinned APM CLI
+        uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad
+        with:
+          setup-only: "true"
+          apm-version: "0.39.4"
+
+      - name: Check APM version
+        run: apm --version
+
+      - name: Install validation dependencies
+        run: python3 -m pip install --disable-pip-version-check --no-input jsonschema==4.23.0 PyYAML==6.0.2
+
+      - name: Validate marketplace references
+        run: apm marketplace check
+
+      - name: Require committed outputs and remove stale copies
+        run: python3 scripts/validate_marketplace.py --prepare
+
+      - name: Generate marketplace artifacts
+        run: apm pack
+
+      - name: Validate generated schemas, package lists, and synchronization
+        run: python3 scripts/validate_marketplace.py --validate
+
+      - name: Run schema regression tests
+        run: python3 -m unittest discover --start-directory tests --verbose

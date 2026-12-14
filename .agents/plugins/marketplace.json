@@ -1,0 +1,38 @@
+{
+  "name": "centralmacatuba-agent-marketplace",
+  "interface": {
+    "displayName": "centralmacatuba-agent-marketplace"
+  },
+  "plugins": [
+    {
+      "name": "centralmacatuba-mcp",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/centralmacatuba/mcp",
+        "ref": "658ed5b0eaba2b10a0da6339cb43f5b67269a6dc",
+        "sha": "658ed5b0eaba2b10a0da6339cb43f5b67269a6dc",
+        "tag_pattern": "v{version}"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "developer-tools"
+    },
+    {
+      "name": "centralmacatuba-api-lsp",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/centralmacatuba/api-lsp",
+        "ref": "001674d462262eb7a8e3ed4e345dc23b02a09111",
+        "sha": "001674d462262eb7a8e3ed4e345dc23b02a09111",
+        "tag_pattern": "v{version}"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "developer-tools"
+    }
+  ]
+}

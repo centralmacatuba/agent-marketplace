@@ -1,0 +1,50 @@
+name: centralmacatuba-agent-marketplace
+version: 0.1.0
+description: Curated agent plugins, skills, instructions and developer tools from Central Macatuba.
+
+marketplace:
+  owner:
+    name: centralmacatuba
+    url: https://centralmacatuba.qzz.io
+
+  outputs:
+    claude: {}
+    codex: {}
+    copilot: {}
+
+  claude:
+    output: .claude-plugin/marketplace.json
+
+  codex:
+    output: .agents/plugins/marketplace.json
+
+  copilot:
+    output: .github/plugin/marketplace.json
+
+  build:
+    tagPattern: "v{version}"
+
+  packages:
+    - name: centralmacatuba-mcp
+      source: centralmacatuba/mcp
+      ref: 658ed5b0eaba2b10a0da6339cb43f5b67269a6dc
+      description: Connect agents to Central Macatuba public services through the local TypeScript MCP and production PHP Streamable HTTP server.
+      category: developer-tools
+      tags:
+        - mcp
+        - model-context-protocol
+        - centralmacatuba
+        - macatuba
+        - api
+    - name: centralmacatuba-api-lsp
+      source: centralmacatuba/api-lsp
+      ref: 001674d462262eb7a8e3ed4e345dc23b02a09111
+      description: Static OpenAPI and public SDK language intelligence for HTTP request files and TypeScript or JavaScript workspaces.
+      category: developer-tools
+      tags:
+        - lsp
+        - language-server
+        - openapi
+        - typescript
+        - centralmacatuba
+        - macatuba

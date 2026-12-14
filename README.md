@@ -1,117 +1,88 @@
-# Central Macatuba Agent Marketplace
+# Central Macatuba - Agent Marketplace
 
-> Planejamento oficial do catálogo de agentes, plugins, skills e ferramentas de IA da Central Macatuba.
+Catálogo Git de pacotes, plugins, skills e ferramentas para agentes de IA mantidos ou aprovados para uso nos projetos da Central Macatuba.
 
-## Objetivo
+Este repositório é um **catálogo Git**, não um Registry HTTP e não um monorepo de plugins. Cada pacote permanece em seu próprio repositório; o catálogo registra suas fontes, versões e metadados.
 
-O `centralmacatuba/agent-marketplace` será o catálogo público e curado para descoberta e distribuição de capacidades reutilizáveis destinadas a agentes de desenvolvimento e automação utilizados nos projetos da Central Macatuba.
+> A Central Macatuba é um projeto independente, sem vínculo com a Prefeitura Municipal de Macatuba.
 
-O repositório será independente dos projetos que publicam os pacotes. Sua responsabilidade principal será catalogar fontes, metadados, versões e categorias, utilizando o [Agent Package Manager (APM)](https://microsoft.github.io/apm/) como ferramenta de autoria e distribuição.
+## Consumir o Marketplace
 
-O Marketplace é um projeto independente da Prefeitura Municipal de Macatuba e não possui vínculo institucional com ela.
+Instale o [Agent Package Manager (APM)](https://microsoft.github.io/apm/) e registre este catálogo:
 
-## Princípios
+```bash
+apm marketplace add centralmacatuba/agent-marketplace --name centralmacatuba
+apm marketplace browse centralmacatuba
+```
 
-- **Catálogo, não monorepo:** os pacotes serão mantidos em repositórios próprios; este repositório apenas os referencia.
-- **Sem pacotes fictícios:** uma entrada só será adicionada quando existir um pacote real, revisado, documentado e instalável.
-- **Segurança por padrão:** revisar origem, permissões, dependências, executáveis e licenças antes de incluir qualquer pacote.
-- **Reprodutibilidade:** usar referências versionadas e releases imutáveis sempre que possível.
-- **Interoperabilidade:** gerar os formatos de Marketplace compatíveis com os clientes suportados pelo APM.
-- **Governança transparente:** documentar critérios de inclusão, manutenção, suporte e descontinuação.
-- **Sem Registry próprio inicialmente:** GitHub será a hospedagem do catálogo e dos repositórios dos pacotes. Um Registry HTTP próprio só será considerado se houver necessidade concreta.
+O catálogo publica atualmente dois pacotes:
+- **centralmacatuba-mcp**: integração de agentes com os serviços públicos da Central Macatuba por meio do MCP.
+- **centralmacatuba-api-lsp**: inteligência de linguagem baseada no OpenAPI e no SDK público para arquivos HTTP e projetos TypeScript/JavaScript.
 
-## Escopo do catálogo
+Para instalar um pacote:
 
-O Marketplace poderá catalogar, conforme compatibilidade e maturidade de cada pacote:
+```bash
+apm install <package-name>@centralmacatuba
+```
 
-- Plugins para GitHub Copilot, Claude Code e Codex.
-- Skills e instruções compartilhadas.
-- Agentes especializados e prompts.
-- Integrações e configurações MCP.
-- Configurações de servidores LSP.
-- Ferramentas e fluxos de trabalho para desenvolvimento, documentação, DevOps e segurança.
+**Requisitos de execução:** instalar o pacote APM adiciona os arquivos e configurações do skill, mas não publica os binários npm usados pelos servidores locais. O MCP local requer as versões **@centralmacatuba/api@0.1.0** e **@centralmacatuba/mcp@0.1.0**; o LSP requer **@centralmacatuba/api-lsp@0.1.1**. Verifique a disponibilidade dessas versões no npm antes de selecionar as conexões locais. O skill MCP também documenta a alternativa remota PHP por Streamable HTTP.
 
-A inclusão no catálogo não implica que todos os clientes suportem todos os recursos de um pacote. Cada entrada deverá documentar os ambientes compatíveis e os requisitos.
+## Formatos publicados
 
-## Organização planejada
+O manifesto habilita saídas para:
 
-- Repositório: `centralmacatuba/agent-marketplace`
-- Branch principal: `principal`
-- Manifesto de autoria: `apm.yml`
-- Catálogos gerados: conforme os formatos habilitados em `marketplace.outputs`.
-- Documentação: `docs/`
-- Automação: `.github/workflows/`
-
-O `apm.yml` será a fonte de verdade. Os arquivos `marketplace.json` serão artefatos gerados pelo comando `apm pack` e deverão ser versionados junto com o manifesto.
-
-## Compatibilidade planejada
-
-Inicialmente, preparar saídas para:
-
-| Formato | Caminho gerado | Destino |
+| Formato | Arquivo gerado | Consumidor |
 |---|---|---|
-| Claude Marketplace | `.claude-plugin/marketplace.json` | Claude Code e clientes compatíveis |
-| Codex Marketplace | `.agents/plugins/marketplace.json` | Codex |
-| Copilot CLI Marketplace | `.github/plugin/marketplace.json` | GitHub Copilot CLI |
+| Claude | .claude-plugin/marketplace.json | Claude Code e clientes compatíveis |
+| Codex | .agents/plugins/marketplace.json | Codex |
+| GitHub Copilot CLI | .github/plugin/marketplace.json | GitHub Copilot CLI |
 
-A compatibilidade efetiva deverá ser verificada por pacote e por versão dos clientes. Não se presume que todos os recursos sejam portáveis entre ambientes.
+Os arquivos são gerados a partir de apm.yml. Não os edite manualmente. O schema público marketplace.schema.json descreve os formatos JSON gerados; ele não substitui a validação do manifesto pelo APM.
 
-## Critérios para inclusão de pacotes
+## Desenvolvimento
 
-Antes de adicionar uma entrada, o pacote deverá:
+Requisitos:
+- APM CLI 0.39.4 (versão fixada na CI).
+- Python 3.10 ou superior.
+- Git.
 
-1. Estar em um repositório acessível e sob manutenção identificável.
-2. Ter propósito, escopo, instruções de instalação e documentação claros.
-3. Declarar ferramentas, permissões, acessos externos e executáveis necessários.
-4. Ter suas dependências e fontes revisadas.
-5. Ter licença compatível e claramente identificada.
-6. Ter versões ou referências imutáveis adequadas para consumo.
-7. Ser testado em pelo menos um fluxo real de instalação.
-8. Informar os ambientes e recursos compatíveis, limitações e requisitos.
+Validar o catálogo e suas referências:
 
-Pacotes com executáveis, hooks, MCP servers ou acesso a dados sensíveis exigirão revisão adicional. Nenhum segredo, token ou credencial deverá ser incluído no pacote ou no catálogo.
+```bash
+apm marketplace check
+```
 
-## Roadmap
+Gerar os arquivos de Marketplace:
 
-### Fase 1 — Fundação do Marketplace
-- [ ] Criar o manifesto `apm.yml` com metadados e proprietário.
-- [ ] Habilitar as saídas Claude, Codex e Copilot.
-- [ ] Gerar e versionar os catálogos JSON.
-- [ ] Criar documentação de uso, contribuição, publicação e segurança.
-- [ ] Adicionar validação automatizada do manifesto e dos artefatos gerados.
+```bash
+apm pack
+```
 
-### Fase 2 — Primeiro pacote
-- [ ] Definir o primeiro pacote real e seu repositório.
-- [ ] Revisar conteúdo, dependências, permissões e licença.
-- [ ] Testar instalação em um projeto consumidor.
-- [ ] Adicionar a entrada ao catálogo somente após aprovação.
+Validar os artefatos gerados e executar os testes do schema:
 
-### Fase 3 — Expansão
-- [ ] Avaliar pacotes de API, Mcraft, documentação, DevOps e segurança.
-- [ ] Definir processo de manutenção, atualização e descontinuação.
-- [ ] Publicar releases versionadas do catálogo.
+```bash
+python -m pip install jsonschema==4.23.0 PyYAML==6.0.2
+python scripts/validate_marketplace.py --validate
+python -m unittest discover --start-directory tests --verbose
+```
 
-### Fase 4 — Evolução
-- [ ] Avaliar métricas de adoção e necessidades dos consumidores.
-- [ ] Considerar políticas organizacionais e automação adicional.
-- [ ] Reavaliar a necessidade de um Registry HTTP próprio apenas se Git e os catálogos não atenderem aos requisitos.
+Verificar se os pins continuam atuais e se os binários npm necessários já foram publicados:
 
-## Fluxo de contribuição e publicação
+```bash
+python scripts/check_source_pins.py
+python scripts/check_npm_availability.py
+```
 
-1. Propor ou atualizar uma entrada por Pull Request.
-2. Revisar origem, metadados, compatibilidade, licença e segurança.
-3. Validar o manifesto com `apm marketplace check`.
-4. Gerar os catálogos com `apm pack`.
-5. Conferir e versionar os artefatos gerados.
-6. Após aprovação, publicar uma release Git com tag imutável.
+A verificação de pins também é executada semanalmente e pode ser acionada manualmente em Actions. Ela compara cada SHA fixado com a branch de origem configurada (principal); não move refs automaticamente nem altera os repositórios de origem.
 
-## Documentação oficial
+## Documentação
 
-- [APM — documentação](https://microsoft.github.io/apm/)
-- [Publicar em um Marketplace](https://microsoft.github.io/apm/producer/publish-to-a-marketplace/)
-- [Referência do comando apm marketplace](https://microsoft.github.io/apm/reference/cli/marketplace/)
-- [Instalar a partir de Marketplaces](https://microsoft.github.io/apm/consumer/installing-from-marketplaces/)
+- [Começando](docs/getting-started.md)
+- [Diretrizes para pacotes](docs/package-guidelines.md)
+- [Contribuição](CONTRIBUTING.md)
+- [Publicação e releases](docs/publishing.md)
+- [Segurança](SECURITY.md)
 
----
+## Licença
 
-Este README registra o planejamento inicial do repositório. A implementação técnica será desenvolvida em uma branch de trabalho e submetida por Pull Request para `principal`.
+Distribuído sob a licença MIT. Consulte LICENSE.

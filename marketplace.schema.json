@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/centralmacatuba/agent-marketplace/refs/heads/principal/marketplace.schema.json",
+  "title": "Central Macatuba APM generated marketplace artifacts",
+  "description": "Validates the generated marketplace.json formats emitted by the APM 0.39.4 output mappers. This schema covers generated JSON, not the source apm.yml manifest.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/claudeMarketplace"
+    },
+    {
+      "$ref": "#/$defs/codexMarketplace"
+    },
+    {
+      "$ref": "#/$defs/copilotMarketplace"
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marketplaceName": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "commitSha": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{40}$"
+    },
+    "tagPattern": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "ownerClaude": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ownerCopilot": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claudeRemoteSource": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "repo"
+          ],
+          "properties": {
+            "source": {
+              "const": "github"
+            },
+            "repo": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            },
+            "tag_pattern": {
+              "$ref": "#/$defs/tagPattern"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "url"
+          ],
+          "properties": {
+            "source": {
+              "const": "url"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            },
+            "tag_pattern": {
+              "$ref": "#/$defs/tagPattern"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "url",
+            "path"
+          ],
+          "properties": {
+            "source": {
+              "const": "git-subdir"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "path": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            },
+            "tag_pattern": {
+              "$ref": "#/$defs/tagPattern"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "claudeSource": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "$ref": "#/$defs/claudeRemoteSource"
+        }
+      ]
+    },
+    "claudePlugin": {
+      "type": "object",
+      "required": [
+        "name",
+        "source"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "author": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        "license": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "repository": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri"
+        },
+        "category": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "tags": {
+          "$ref": "#/$defs/tags"
+        },
+        "source": {
+          "$ref": "#/$defs/claudeSource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claudeMarketplace": {
+      "type": "object",
+      "required": [
+        "name",
+        "owner",
+        "plugins"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/marketplaceName"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner": {
+          "$ref": "#/$defs/ownerClaude"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claudePlugin"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "codexSource": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "path"
+          ],
+          "properties": {
+            "source": {
+              "const": "local"
+            },
+            "path": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "url"
+          ],
+          "properties": {
+            "source": {
+              "const": "url"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            },
+            "tag_pattern": {
+              "$ref": "#/$defs/tagPattern"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "url",
+            "path"
+          ],
+          "properties": {
+            "source": {
+              "const": "git-subdir"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "path": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            },
+            "tag_pattern": {
+              "$ref": "#/$defs/tagPattern"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "codexPlugin": {
+      "type": "object",
+      "required": [
+        "name",
+        "source",
+        "policy",
+        "category"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "$ref": "#/$defs/codexSource"
+        },
+        "policy": {
+          "type": "object",
+          "required": [
+            "installation",
+            "authentication"
+          ],
+          "properties": {
+            "installation": {
+              "enum": [
+                "AVAILABLE",
+                "NOT_AVAILABLE"
+              ]
+            },
+            "authentication": {
+              "enum": [
+                "ON_INSTALL",
+                "ON_USE",
+                "NONE"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "category": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "codexMarketplace": {
+      "type": "object",
+      "required": [
+        "name",
+        "interface",
+        "plugins"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/marketplaceName"
+        },
+        "interface": {
+          "type": "object",
+          "required": [
+            "displayName"
+          ],
+          "properties": {
+            "displayName": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/codexPlugin"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "copilotSource": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "repo"
+          ],
+          "properties": {
+            "source": {
+              "const": "github"
+            },
+            "repo": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+            },
+            "path": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "url"
+          ],
+          "properties": {
+            "source": {
+              "const": "url"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "path": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "ref": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "sha": {
+              "$ref": "#/$defs/commitSha"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "copilotPlugin": {
+      "type": "object",
+      "required": [
+        "name",
+        "source"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "$ref": "#/$defs/copilotSource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "copilotMarketplace": {
+      "type": "object",
+      "required": [
+        "name",
+        "owner",
+        "plugins"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/marketplaceName"
+        },
+        "owner": {
+          "$ref": "#/$defs/ownerCopilot"
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "version": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/copilotPlugin"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
