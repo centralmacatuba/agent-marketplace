@@ -8,7 +8,7 @@ class SourcePinConfigurationTests(unittest.TestCase):
         self.assertEqual(
             {
                 "centralmacatuba-mcp": "feat/mcp-server",
-                "centralmacatuba-api-lsp": "feat/openapi-lsp-foundation",
+                "centralmacatuba-api-lsp": "principal",
             },
             SOURCE_BRANCHES,
         )

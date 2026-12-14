@@ -20,7 +20,7 @@ CONFIG = ROOT / "apm.yml"
 # Add every new catalog package and its canonical development branch here.
 SOURCE_BRANCHES = {
     "centralmacatuba-mcp": "feat/mcp-server",
-    "centralmacatuba-api-lsp": "feat/openapi-lsp-foundation",
+    "centralmacatuba-api-lsp": "principal",
 }
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
