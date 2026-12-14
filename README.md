@@ -73,7 +73,7 @@ python scripts/check_source_pins.py
 python scripts/check_npm_availability.py
 ```
 
-A verificação de pins também é executada semanalmente e pode ser acionada manualmente em Actions. Ela compara cada SHA fixado com a branch de desenvolvimento configurada; não move refs automaticamente nem altera os repositórios de origem.
+A verificação de pins também é executada semanalmente e pode ser acionada manualmente em Actions. Ela compara cada SHA fixado com a branch de origem configurada (principal); não move refs automaticamente nem altera os repositórios de origem.
 
 ## Documentação
 

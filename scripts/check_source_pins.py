@@ -17,9 +17,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "apm.yml"
 
-# Add every new catalog package and its canonical development branch here.
+# Add every new catalog package and its canonical source branch here.
 SOURCE_BRANCHES = {
-    "centralmacatuba-mcp": "feat/mcp-server",
+    "centralmacatuba-mcp": "principal",
     "centralmacatuba-api-lsp": "principal",
 }
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -48,7 +48,7 @@ def inspect_pin(package: dict) -> tuple[str, str, int, int]:
         raise ValueError(f"{name}: ref must be a full 40-character commit SHA")
     branch = SOURCE_BRANCHES.get(name)
     if not branch:
-        raise ValueError(f"{name}: add its source development branch to SOURCE_BRANCHES")
+        raise ValueError(f"{name}: add its source branch to SOURCE_BRANCHES")
 
     owner, repository = source.split("/", 1)
     branch_url = (
@@ -106,7 +106,7 @@ def main() -> int:
         if failures:
             print("One or more source pins need review.", file=sys.stderr)
             return 1
-        print("All marketplace source pins match their configured development branches.")
+        print("All marketplace source pins match their configured source branches.")
         return 0
     except (OSError, KeyError, TypeError, ValueError, HTTPError, URLError) as error:
         print(f"Source pin check failed: {error}", file=sys.stderr)

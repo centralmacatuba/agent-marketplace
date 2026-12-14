@@ -4,10 +4,10 @@ from scripts.check_source_pins import SHA_RE, SOURCE_BRANCHES
 
 
 class SourcePinConfigurationTests(unittest.TestCase):
-    def test_every_current_package_has_a_tracked_development_branch(self):
+    def test_every_current_package_has_a_tracked_source_branch(self):
         self.assertEqual(
             {
-                "centralmacatuba-mcp": "feat/mcp-server",
+                "centralmacatuba-mcp": "principal",
                 "centralmacatuba-api-lsp": "principal",
             },
             SOURCE_BRANCHES,
