@@ -34,7 +34,7 @@ jobs:
       - name: Install validation dependency
         run: python3 -m pip install --disable-pip-version-check --no-input PyYAML==6.0.2
 
-      - name: Check immutable source pins against development branches
+      - name: Check immutable source pins against source branches
         run: python3 scripts/check_source_pins.py
 
       - name: Check required npm runtime versions
