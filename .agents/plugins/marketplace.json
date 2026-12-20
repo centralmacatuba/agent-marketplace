@@ -24,8 +24,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/centralmacatuba/api-lsp",
-        "ref": "001674d462262eb7a8e3ed4e345dc23b02a09111",
-        "sha": "001674d462262eb7a8e3ed4e345dc23b02a09111",
+        "ref": "d05e9f50c5bd6d0c09cafc2bf5f186acf12f47ff",
+        "sha": "d05e9f50c5bd6d0c09cafc2bf5f186acf12f47ff",
         "tag_pattern": "v{version}"
       },
       "policy": {

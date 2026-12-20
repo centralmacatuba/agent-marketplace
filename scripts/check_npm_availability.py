@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 REQUIRED_PACKAGES = {
     "@centralmacatuba/api": "0.1.0",
     "@centralmacatuba/mcp": "0.1.0",
-    "@centralmacatuba/api-lsp": "0.1.1",
+    "@centralmacatuba/api-lsp": "0.1.2",
 }
 
 
