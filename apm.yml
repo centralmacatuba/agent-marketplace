@@ -27,7 +27,7 @@ marketplace:
   packages:
     - name: centralmacatuba-mcp
       source: centralmacatuba/mcp
-      ref: 0b4c31f9a3552e7fa768adddd122c050b1b78769
+      ref: 27663f456fdbd17da6bfaab6c6ece1a22218d050
       description: Connect agents to Central Macatuba public services through the local TypeScript MCP and production PHP Streamable HTTP server.
       category: developer-tools
       tags:
