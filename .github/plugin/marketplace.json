@@ -11,11 +11,11 @@
     {
       "name": "centralmacatuba-mcp",
       "description": "Connect agents to Central Macatuba public services through the local TypeScript MCP and production PHP Streamable HTTP server.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "source": "github",
         "repo": "centralmacatuba/mcp",
-        "sha": "658ed5b0eaba2b10a0da6339cb43f5b67269a6dc"
+        "sha": "0b4c31f9a3552e7fa768adddd122c050b1b78769"
       }
     },
     {
