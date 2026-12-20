@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 # These are runtime dependencies declared by the source SKILL.md files.
 REQUIRED_PACKAGES = {
     "@centralmacatuba/api": "0.1.0",
-    "@centralmacatuba/mcp": "0.1.1",
+    "@centralmacatuba/mcp": "0.1.2",
     "@centralmacatuba/api-lsp": "0.1.2",
 }
 
