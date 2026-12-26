@@ -25,7 +25,7 @@ Para instalar um pacote:
 apm install <package-name>@centralmacatuba
 ```
 
-**Requisitos de execução:** instalar o pacote APM adiciona os arquivos e configurações do skill, mas não publica os binários npm usados pelos servidores locais. O MCP local requer as versões **@centralmacatuba/api@0.1.0** e **@centralmacatuba/mcp@0.1.0**; o LSP requer **@centralmacatuba/api-lsp@0.1.1**. Verifique a disponibilidade dessas versões no npm antes de selecionar as conexões locais. O skill MCP também documenta a alternativa remota PHP por Streamable HTTP.
+**Requisitos de execução:** instalar o pacote APM adiciona os arquivos e configurações do skill, mas não publica os binários npm usados pelos servidores locais. O MCP local requer as versões **@centralmacatuba/api@0.1.1** e **@centralmacatuba/mcp@0.1.2**; o LSP requer **@centralmacatuba/api-lsp@0.1.2**. Verifique a disponibilidade dessas versões no npm antes de selecionar as conexões locais. O skill MCP também documenta a alternativa remota por Streamable HTTP no Worker de produção (`https://mcp.centralmacatuba.qzz.io/mcp`), que dispensa os binários locais.
 
 ## Formatos publicados
 
@@ -36,6 +36,8 @@ O manifesto habilita saídas para:
 | Claude | .claude-plugin/marketplace.json | Claude Code e clientes compatíveis |
 | Codex | .agents/plugins/marketplace.json | Codex |
 | GitHub Copilot CLI | .github/plugin/marketplace.json | GitHub Copilot CLI |
+
+Esses são os formatos de catálogo gerados; não são o limite de compatibilidade dos pacotes. Instalados via APM, os pacotes também são implantados nos demais harnesses que o APM suporta (como Gemini CLI, Cursor e Grok Build), cada um no seu formato. O servidor MCP remoto, por ser Streamable HTTP público, também pode ser conectado diretamente como conector personalizado em clientes MCP como ChatGPT e Grok. O pacote LSP, por ser um servidor de linguagem, só se aplica a harnesses com editor ou agente de código.
 
 Os arquivos são gerados a partir de apm.yml. Não os edite manualmente. O schema público marketplace.schema.json descreve os formatos JSON gerados; ele não substitui a validação do manifesto pelo APM.
 
